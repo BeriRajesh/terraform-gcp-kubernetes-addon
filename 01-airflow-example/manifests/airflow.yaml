@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: airflow-credentials
+  namespace: ${kubernetes_namespace}
+data:
+  airflow-fernet-key: ${airflow-fernet-key}
+  airflow-password: ${airflow-password}
+  airflow-secret-key: ${airflow-secret-key}
+  postgresql-password: ${airflow-app-user-password}
+  redis-password: ${airflow-redis-password}
+type: Opaque
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: airflow-git-ssh-key-secret
+  namespace: ${kubernetes_namespace}
+data:
+  id_ed25519: >-
+    ${id_ed25519}
+  id_ed25519.pub: >-
+    ${id_ed25519_pub}
+  known_hosts: >-
+    ${known_hosts}
+type: Opaque
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: airflow-requirements
+  namespace: ${kubernetes_namespace}
+data:
+  requirements.txt: |-
+    apache-airflow-providers-airbyte==3.9.0
+    commonmark
+    pandarallel
+    swagger-ui-bundle
+    apache-airflow==2.10.3
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: airflow-extra-env-variables
+  namespace: ${kubernetes_namespace}
+data:
+  AIRFLOW__CELERY__CELERYD_CONCURRENCY: "30"
+  AIRFLOW__CORE__DAGBAG_IMPORT_TIMEOUT: "5400.0"
+  AIRFLOW__CORE__DAG_FILE_PROCESSOR_TIMEOUT: "600"
+  AIRFLOW__CORE__LOGGING_LEVEL: INFO
+  AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "20"
+  AIRFLOW__CORE__STORE_DAG_CODE: "false"
+  AIRFLOW__CORE__TEST_CONNECTION: Enabled
+  AIRFLOW__DATABASE__SQL_ALCHEMY_MAX_OVERFLOW: "-1"
+  AIRFLOW__DATABASE__SQL_ALCHEMY_POOL_SIZE: "0"
+  AIRFLOW__KUBERNETES__DELETE_WORKER_PODS: "False"
+  AIRFLOW__LOGGING__ENCRYPT_S3_LOGS: "True"
+  AIRFLOW__LOGGING__REMOTE_BASE_LOG_FOLDER: ${airflow_logs_path}
+  AIRFLOW__LOGGING__REMOTE_LOGGING: "True"
+  AIRFLOW__LOGGING__REMOTE_LOG_CONN_ID: aws_conn
+  AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL: "600"
+  AIRFLOW__SCHEDULER__PARSING_PROCESSES: "2"
+  AIRFLOW__SCHEDULER__PROCESSOR_POLL_INTERVAL: "10"
+  AIRFLOW__SCHEDULER__SCHEDULER_IDLE_SLEEP_TIME: "10"
+  AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "True"
+  AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE: "false"
+  celeryd_concurrency: "100"
+  AIRFLOW__WEBSERVER__SHOW_TRIGGER_FORM_IF_NO_PARAMS: "True"

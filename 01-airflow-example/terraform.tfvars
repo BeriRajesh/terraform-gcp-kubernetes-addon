@@ -1,0 +1,11 @@
+project_id                   = "gcp-5ann00-sbx-devops-01052026"
+cluster_name                 = "sep-gke-cluster-01"
+cluster_location             = "us-east4"
+namespace                    = "airflow"
+create_namespace             = false
+helm_release_name            = "airflow"
+airflow_chart_version        = "8.9.0"
+airflow_service_account_name = "airflow"
+gcp_service_account_email    = ""
+dag_git_repo                 = ""
+dag_git_branch               = "main"

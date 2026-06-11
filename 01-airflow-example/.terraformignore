@@ -1,0 +1,58 @@
+# Excluding Files from Upload with .terraformignore
+# Unlike .gitignore, only the .terraformignore at the root of the configuration directory is considered.
+# - directories must end with forward slash
+# - negate matches using !
+#
+# Only works at the root of the config directory
+# https://www.terraform.io/docs/backends/types/remote.html#excluding-files-from-upload-with-terraformignore
+
+# defaults
+.git/
+.terraform/
+**/.terraform/*
+
+# General
+.AppleDouble
+.LSOverride
+.DS_Store
+.terraformignore
+**/.terraform/*
+crash.log
+**/.env
+.hg/
+.svn/
+.ssh/
+github/
+gitroot/
+mercurial/
+hg/
+hgroot/
+svn/
+svnroot/
+._*
+*~
+Icon^M
+.*
+.Trashes
+.terraformrc
+terraform.rc
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.pylect-infra.ini
+[._]*.s[a-v][a-z]
+!*.svg
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+
+# !example_override.tf
+!**/.terraform.lock.hcl
+
+# custom
+build/*
+builds/
+**/build
+**/builds
